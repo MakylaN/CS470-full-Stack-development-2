@@ -1,94 +1,94 @@
 # CS470-full-Stack-development-2
-CS 470 Project Two
-Conference Presentation: Cloud Development
-Complete Presentation Script — Narrative Version
-Prepared from the uploaded CS 470 Project Two presentation. The script follows the presentation
-slide-by-slide and preserves the terminology and narrative provided in the source.
-Slide 1
-Hi there, I'm Makyla Nixon. I am a senior at Southern New Hampshire University, where I am pursuing a
-bachelor's degree in computer science. I'm happy and inspired to give you the information you need to learn
-about cloud programming.
-Slide 2
-The purpose of this presentation is to share what I learned while moving from a traditional full-stack
-application to a cloud-based application using AWS microservices. I want to explain the process in a way
-that makes sense to both technical and nontechnical audiences. Instead of focusing only on the technical
-terms, I'll explain what I did, some of the challenges I ran into, and how using the cloud changed the way the
-application was built and managed. Throughout this project, I worked with technologies such as Angular,
-Node.js, Docker, MongoDB, Amazon S3, Lambda, API Gateway, DynamoDB, and IAM. The biggest thing I
-learned is that moving an application to the cloud is not just about putting the application on an AWS server.
-It involves changing how the application is built, deployed, secured, and scaled.
-Slide 3
-I started with a more traditional full-stack architecture where the frontend, backend, and database were
-closely connected. The application used Angular for the frontend, Node and LoopBack for the API, and
-MongoDB for data storage. As I migrated the application, I started separating those responsibilities into
-cloud services. The frontend could be hosted using Amazon S3, the API could be handled through API
-Gateway and Lambda, and the database could move toward DynamoDB. This approach makes each part
-of the application more independent. Instead of one large application doing everything, individual services
-can perform specific jobs.
-Slide 4
-One of the first steps in my cloud development experience was containerization. Docker allowed me to
-package different parts of the application into separate containers. For example, the frontend, backend API,
-and MongoDB database could each run in their own environment. Docker Compose was especially useful
-because it allowed me to manage multiple containers together. Instead of starting every service individually,
-Compose allowed me to define how the services worked together, including networking and dependencies.
-I did run into issues with older versions of Angular, Node, and npm during this process. That experience
-showed me how important version compatibility is when working with containers and older applications.
-Overall, Docker Compose made the development environment much more consistent and easier to
-reproduce.
-Slide 5
-Serverless was one of the biggest changes in how I thought about cloud development. Serverless does not
-mean there are no servers. It means the developer does not have to manage the underlying servers. AWS
-handles much of the infrastructure, including scaling and availability. Amazon S3 is an example of a service
-that can be used in a serverless architecture. S3 provides object storage, meaning files are stored as
-objects inside buckets. Compared with local storage, S3 is designed to be accessed over the network and
-can scale much further than the storage on a personal computer. For my application, S3 provided a way to
-host the Angular frontend without having to maintain a traditional web server.
-Slide 6
-The next step was connecting the frontend to a serverless backend. API Gateway acts as the entry point for
-API requests. Instead of the Angular application directly communicating with a traditional server, requests
-can be sent to an API Gateway endpoint. API Gateway then invokes a Lambda function. Lambda allows the
-application logic to run as individual functions instead of requiring an entire server to stay running. The basic
-flow is Angular sending a request to API Gateway, API Gateway invoking Lambda, and Lambda performing
-the required operation against the database. The scripts involved include the Lambda function code, API
-configuration, frontend service calls, and deployment configuration. This separation makes the application
-more flexible because each piece can be developed and scaled independently.
-Slide 7
-MongoDB and DynamoDB are both NoSQL databases, but their data models are different. MongoDB stores
-information as documents inside collections. The documents are flexible, which makes MongoDB useful
-when the structure of the data may change. During my project, I worked with MongoDB for the application
-data and used queries to retrieve documents and search for specific information. DynamoDB uses tables
-containing items and attributes. Instead of designing the database mainly around flexible queries,
-DynamoDB is designed around the specific ways the application needs to access its data. The partition key
-is especially important because it determines how DynamoDB stores and retrieves information efficiently.
-The queries and operations are also different. With MongoDB, I could use commands such as find and
-findOne to search documents. With DynamoDB, common operations include GetItem, Post, PutItem,
-UpdateItem, and DeleteItem. The scripts needed include the database configuration, query or
-database-operation code, Lambda functions, and IAM permissions. The Lambda functions can perform the
-DynamoDB operations and return the results to the API. The biggest thing I learned is that switching from
-MongoDB to DynamoDB is not just changing the database connection. The application's data model and
-queries need to be designed around how the data will actually be used.
-Slide 8
-Elasticity allows cloud resources to scale with demand. The pay-for-use model means many services
-charge according to actual usage rather than requiring fixed infrastructure to remain running.
-Slide 9
-For example, my Lambda function uses an IAM role that gives it permission to access the resources it
-needs, such as DynamoDB or S3. This helps keep the application secure because the Lambda function
-only gets the permissions it needs instead of having access to everything. The main idea was to follow the
-principle of least privilege, giving the application only the permissions it actually needs. This makes the
-application more secure and helps prevent unauthorized access to other AWS resources. The custom
-policies I created were focused on giving my application the permissions it needed to access the database,
-storage, and logging services. I followed the principle of least privilege, meaning I only gave the application
-the permissions it needed to perform its job. This helped make the application more secure and reduced the
-chance of unauthorized access.
-Slide 10
-There are three main points I would take away from this experience. First, cloud migration is more than
-moving an application from one computer to another. The architecture itself can change as services
-become separated and managed independently. Second, serverless development can reduce the amount
-of infrastructure that developers have to manage. Services like S3, API Gateway, and Lambda allow
-developers to focus more on the application and less on maintaining servers. Finally, security needs to be
-part of the architecture from the beginning. IAM roles, policies, least privilege, and controlled access are
-critical when applications are made up of multiple cloud services. Overall, this project helped me understand
-that cloud development is really about designing an application to be scalable, flexible, secure, and easier
-to maintain. Thank you for your time.
-Presentation:
-https://youtu.be/sjYMA-Y4lYk
+ 
+
+Week 8 Reflection 
+
+Makyla Nixon 
+
+CS-470-10193-M01 Full Stack Development II 
+
+Presentation link: https://youtu.be/sjYMA-Y4lYk 
+
+Cemal Tepe 
+
+ 08/17/2026 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Reflection 
+
+Experiences and Strengths:  
+
+Explain how this course will help you in reaching your professional goals. 
+
+ I can honestly say that I have learned a lot. Some parts of CS 470 were very challenging, especially when I was working with Docker, containers, APIs, and getting my application to work correctly. There were definitely times when I had to stop, troubleshoot an issue, and figure out what was going wrong. Even though those moments were frustrating, they ended up being some of the most valuable parts of the class. 
+
+What skills have you learned, developed, or mastered in this course to help you become a more marketable candidate in your career field? 
+
+One of the biggest things I have learned was how the different parts of a full-stack application work together. I have worked with technologies such as Angular, Node.js, MongoDB, REST APIs, Docker, and cloud services. Before this course, and I understood some of these technologies individually, but this class helped me see how they can all come together to create an actual application. Docker and containerization were also a big part of what else I have learned. I learned how to create Docker files, build images, run containers, and use Docker Compose to manage different parts of an application. I also learned that getting something to work in development does not always mean it will work the same way once it is placed into a container or deployed to the cloud. Learning how to troubleshoot those problems was a big part of my experience.it was stress full in the process but seeing how it came out it was all worth it in the end to see the development and progress the came with the experience.  
+
+Describe your strengths as a software developer.  
+
+I think one of my strengths as a developer is that I don't give up easily when something isn't working. I may not always know the answer right away, but I am willing to research the problem, try different solutions, and keep working until I understand it. I have also learned that making mistakes is part of learning how to develop software.  
+
+Identify the types of roles you are prepared to assume in a new job. 
+
+This course has helped me become more confident in my technical abilities. Even though I am still scared, I will take the bull by the horns because of the experience I gained with full-stack development, APIs, databases, Docker, and cloud computing makes me a stronger candidate when looking for jobs in the technology field. I feel that I am better prepared for entry-level roles such as a software developer, web developer, full-stack developer, or a position involving cloud technologies or DevOps. 
+
+Planning for Growth: 
+
+ Synthesize the knowledge you have gathered about cloud services. 
+
+Well, if the application that I develop continues to grow and more people started using it, I would have to think about how to keep it running smoothly. A system that works for a small number of users may not work as well when hundreds or thousands of people are using it at the same time. 
+
+Identify various ways that microservices or serverless may be used to produce efficiencies of management and scale in your web application in the future. Consider the following: 
+
+ I would consider using microservices. Instead of having the entire application depend on one large service, I could separate different features into smaller services. For example, authentication, users, and other application features could have their own services. This would make it easier to update or scale one part without having to change everything. Containers would also be helpful as the application grows. If one container could not handle the amount of traffic, additional containers could be created to help handle the workload. This would make it possible to increase capacity when it is needed. Another idea I had would be to use the serverless technology. Serverless is useful for certain functions that only need to run when a user requests them. Instead of keeping a server running all the time, the cloud provider could run the function when it is needed. This could save us as developers money for parts of an applications that do not have constant traffic. 
+
+How would you handle scale and error handling? 
+
+If the application started getting more users, I would want to use automatic scaling and load balancing so that the traffic could be spread across multiple resources. This would help prevent one server or container from becoming overwhelmed. I would also need to make sure the application had good error handling. Logging and monitoring would help me know when something went wrong and make it easier to figure out what caused the problem. Having backups and recovery plans is also important because I would not want one problem to cause the entire application to go down. 
+
+ 
+
+How would you predict the cost? What is more cost predictable, containers or serverless? 
+
+Cost is something I would have to pay close attention to as the application grows. Cloud services are convenient, but the bill can increase as usage increases. I would monitor things like computing resources, database storage, network traffic, and the number of requests being made. 
+
+Between containers and serverless, I think containers would be easier to predict from a cost perspective if I knew approximately how much capacity my application needed. Serverless can be harder to predict because the cost depends on how often the functions are being used. However, serverless could still be a better choice for certain situations. If a function is only used occasionally, paying only when it runs could be cheaper than keeping a container running all the time. 
+
+Explain several pros and cons that would be deciding factors in plans for expansion. 
+
+There are definitely some benefits to expanding the application. The biggest benefits is that cloud services give me the ability to grow without having to completely rebuild the application. I could add more resources as the number of users increases. Another benefit is flexibility. Cloud services allow me to choose different technologies and services depending on what the application needs. The downside is that the application can become more complicated. The more services and containers I add, the more things I have to manage and monitor. Costs can also increase quickly if I am not paying attention to how much the application is using. Security would also become more important as the application grows. More users, services, and data means there are more things that need to be protected. 
+
+ 
+
+What roles do elasticity and pay-for-service play in decision making for planned future growth? 
+
+Elasticity is very important if my application ever became popular. Instead of keeping the application running at the same capacity all the time, I could allow it to increase resources when demand is high and reduce resources when demand goes back down. This is one of the things I like about cloud computing is because I don't have to plan for the absolute highest amount of traffic all the time. The application can adjust based on what is actually happening. The pay-for-service model would also help because I would be paying for the resources I use instead of having to purchase and maintain all of the infrastructure myself. However, I would still need to monitor my usage because a successful application with a lot of traffic could also result in a much larger cloud bill. 
+
+Overall, CS 470 has been a challenging but valuable course for me. I learned a lot about full-stack development, Docker, APIs, databases, and cloud computing. Most importantly, I learned how important troubleshooting and persistence are in software development. There were times when I didn't know what was causing a problem, but I learned to slow down, look at the error, research it, and work through it. I know I still have a lot to learn, but I feel like this course gave me a stronger foundation to build on. I am proud of the progress I made throughout this course. I know the skills I learned in CS 470 will continue to help me as I work toward my career goals and continue learning more about software development and cloud technology. I made it through the challenges, learned from my mistakes, and finished the project. That is something I am proud of. 
